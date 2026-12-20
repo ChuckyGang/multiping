@@ -4,7 +4,7 @@
 #   make                                   (uses the VS Code extension path below)
 #   make BARTMAN=/path/to/amiga-debug/bin/linux
 
-BARTMAN ?= /home/john/.vscode/extensions/bartmanabyss.amiga-debug-1.8.2/bin/linux
+BARTMAN ?= $(lastword $(sort $(wildcard $(HOME)/.vscode/extensions/bartmanabyss.amiga-debug-*/bin/linux)))
 
 program = out/multiping
 
