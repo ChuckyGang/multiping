@@ -29,7 +29,7 @@ amiga:
 # The archive, from what is already built (does not compile anything).
 LHA ?= amiga/out/multiping.lha
 lha:
-	@python3 support/make_lha.py $(LHA) multiping/multiping:amiga/out/multiping multiping/README.md:README.md
+	@python3 support/make_lha.py $(LHA) multiping/multiping:amiga/out/multiping multiping/multiping.info:amiga/multiping.info multiping/README.md:README.md
 
 # Both files for Aminet. The version comes from the source.
 aminet: amiga
