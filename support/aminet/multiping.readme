@@ -1,0 +1,52 @@
+Short:        Ping many hosts, one line per host
+Author:       John Hertell (direction), Claude Code (programming)
+Uploader:     chucky@thegang.nu (John Hertell)
+Type:         comm/tcp
+Version:      @VERSION@
+Architecture: m68k-amigaos >= 2.0.4
+Distribution: Aminet
+
+multiping pings many hosts at once and shows one line per host: up or
+down and for how long, packets sent and received, loss, and response
+times.  It is one executable with nothing else to install.
+
+The Amiga version has had little testing on real Amigas so far; please
+report what goes wrong.
+
+
+HOW IT WAS MADE
+
+ The code was written by an AI, Claude Code from Anthropic.  The idea and
+ the decisions are John Hertell's.  The source is open, see the address
+ below.
+
+
+WHAT IT DOES
+
+  - Hosts from the command line or from a file, with a label if you like.
+  - Add and delete hosts while it runs; the hosts file is updated.
+  - Writes a log of when hosts went down and came back.
+  - Beeps when a host goes down or comes back, if you want.
+
+
+REQUIREMENTS
+
+ AmigaOS 2.04 or later, any 68k CPU, and a running TCP/IP stack with
+ bsdsocket.library that allows raw ICMP sockets.
+
+
+INSTALLATION
+
+ Copy multiping to C: and start it from the Shell, for example:
+
+    multiping 192.168.1.1 fileserver=192.168.1.10 amiga.org
+    multiping FILE=work:hosts.txt INTERVAL=2 LOG=ram:ping.log
+
+ Without hosts it reads S:multiping_hosts.  README.md explains the rest.
+
+
+SOURCE, NEWEST BUILD AND BUG REPORTS
+
+ https://github.com/ChuckyGang/multiping
+
+ Versions for Linux, Windows and macOS are there too.

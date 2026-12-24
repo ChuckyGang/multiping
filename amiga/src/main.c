@@ -40,7 +40,9 @@
 #include "bsdsocket_lp.h"
 #include "../support/gcc8_c_support.h"
 
-#define VERSION    "1.0"
+#define VERSION    "1.1"
+#define VERDATE    "24.12.2026"      /* dd.mm.yyyy, update with VERSION */
+#define URL        "https://github.com/ChuckyGang/multiping"
 #define MAX_HOSTS  64
 #define RECENT     20
 #define OUTBUF     32768
@@ -742,7 +744,8 @@ static void usage(void)
               "  BEEP       beep when a host goes down or comes back\n"
               "  NOSAVE     never rewrite the hosts file\n"
               "  NOCOLOR    plain text\n"
-              "keys while running: a=add host  d=delete host  r=reset stats  q=quit\n");
+              "keys while running: a=add host  d=delete host  r=reset stats  q=quit\n"
+              URL "\n");
 }
 
 static int open_timer(void)
@@ -764,14 +767,18 @@ static void close_timer(void)
     TimerBase = NULL;
 }
 
+__attribute__((used)) static const char version[] = "$VER: multiping " VERSION " (" VERDATE ")";
+
 int main(void)
 {
+    const char *volatile keep_version = version;   /* or the linker drops the string */
     static const char template_[] = "HOSTS/M,FILE/K,INTERVAL=I/K/N,TIMEOUT=T/K/N,DOWNAFTER=D/K/N,LOG/K,BEEP/S,NOSAVE/S,NOCOLOR/S,VERBOSE/S";
     LONG args[10] = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
     struct RDArgs *rda = NULL;
     int rc = RETURN_OK, i;
     ULONG last_render = 0, last_sizeq = 0;
 
+    (void)keep_version;
     SysBase = *(struct ExecBase **)4UL;
     DOSBase = (struct DosLibrary *)OpenLibrary("dos.library", 37);
     if (!DOSBase) return RETURN_FAIL;

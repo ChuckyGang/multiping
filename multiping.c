@@ -69,7 +69,8 @@ typedef pthread_mutex_t mutex_t;
 #  define mutex_unlock(m) pthread_mutex_unlock(m)
 #endif
 
-#define VERSION   "1.0"
+#define VERSION   "1.1"
+#define URL       "https://github.com/ChuckyGang/multiping"
 #define MAX_HOSTS 256
 #define RECENT    20
 #define OUTBUF    (256 * 1024)
@@ -782,7 +783,8 @@ static void usage(const char *argv0)
         "  -n        never rewrite the hosts file when adding/deleting hosts\n"
         "  -c        no colours\n"
         "  -h        this help\n\n"
-        "keys while running: a=add host  d=delete host  r=reset stats  q=quit\n",
+        "keys while running: a=add host  d=delete host  r=reset stats  q=quit\n"
+        URL "\n",
         VERSION, argv0);
 }
 

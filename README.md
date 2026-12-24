@@ -49,6 +49,7 @@ On that page, scroll down to **Assets** and pick your file:
 | `multiping-linux-x86_64` | any 64-bit Linux (static, no libs)    |
 | `multiping-macos-arm64`  | macOS on Apple Silicon                |
 | `multiping-amiga`        | AmigaOS 2.0+, any 68k, needs a TCP/IP stack (see below) |
+| `multiping-amiga.lha`    | the same, as an archive with this README |
 
 On Linux/macOS run `chmod +x` on the file first. Every push to `main`
 rebuilds these, so "latest" is always the newest code.
@@ -60,6 +61,9 @@ rebuilds these, so "latest" is always the newest code.
     cl /O2 multiping.c iphlpapi.lib ws2_32.lib      # MSVC
 
     make amiga           # AmigaOS build, needs the Bartman toolchain (see amiga/Makefile)
+    make aminet          # amiga/out/aminet/multiping.lha and .readme, ready to upload
+
+Source and bug reports: https://github.com/ChuckyGang/multiping
 
 `python/multiping.py` is the earlier Python version, same screen and keys.
 

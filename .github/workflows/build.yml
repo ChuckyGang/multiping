@@ -107,6 +107,7 @@ jobs:
           find "$BARTMAN/opt/bin" "$BARTMAN/opt/libexec" "$BARTMAN/opt/m68k-amiga-elf/bin" -type f -exec chmod +x {} +
           make -C amiga BARTMAN="$BARTMAN"
           cp amiga/out/multiping multiping-amiga
+          make lha LHA=multiping-amiga.lha
           ls -la multiping-amiga
       - uses: actions/setup-python@v5
         with:
@@ -120,7 +121,9 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: multiping-amiga
-          path: multiping-amiga
+          path: |
+            multiping-amiga
+            multiping-amiga.lha
 
   release:
     needs: [linux, windows, windows-test, macos, amiga]
