@@ -39,9 +39,9 @@ IPv4 only for now.
 
 Ready-built binaries, no install needed:
 
-**https://github.com/ChuckyGang/multiping/releases/tag/latest**
+**https://github.com/ChuckyGang/multiping**
 
-On that page, scroll down to **Assets** and pick your file:
+On that page, click **Releases**, scroll down to **Assets** and pick your file:
 
 | File                     | For                                   |
 |--------------------------|---------------------------------------|
