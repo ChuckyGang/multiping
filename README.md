@@ -80,8 +80,8 @@ window when started from Workbench).
 
     HOSTS/M,FILE/K,INTERVAL=I/K/N,TIMEOUT=T/K/N,DOWNAFTER=D/K/N,LOG/K,BEEP/S,NOSAVE/S,NOCOLOR/S
 
-Tested on real hardware is still pending; verified in Amiberry on WB3.2.3/68060
-with its bsdsocket emulation (note: Amiberry as Flatpak or as a normal user
+Tested on real Amigas, and in Amiberry on WB3.2.3/68060 with its bsdsocket
+emulation (note: Amiberry as Flatpak or as a normal user
 cannot open raw sockets, so there it exits with errno 1).
 
 Differences from the other builds: the hosts file defaults to

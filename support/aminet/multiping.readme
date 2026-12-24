@@ -10,8 +10,7 @@ multiping pings many hosts at once and shows one line per host: up or
 down and for how long, packets sent and received, loss, and response
 times.  It is one executable with nothing else to install.
 
-The Amiga version has had little testing on real Amigas so far; please
-report what goes wrong.
+It is tested on real Amigas.
 
 
 HOW IT WAS MADE
